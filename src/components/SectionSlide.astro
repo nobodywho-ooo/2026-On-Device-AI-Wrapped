@@ -54,7 +54,7 @@ const single = 'single' in section && section.single;
                 style={`--i:${i + 3}`}
               >
                 <p class="flex items-center gap-3 text-xs font-semibold tracking-wide uppercase sm:text-sm">
-                  <ItemIcon logo={item.data.logo} emoji={item.data.emoji} logoClass="size-8 sm:size-10" emojiClass="text-3xl leading-none sm:text-4xl" />
+                  <ItemIcon logo={item.data.logo} emoji={item.data.emoji} logoClass="size-6 sm:size-10" emojiClass="text-2xl leading-none sm:text-4xl" />
                   <span class="opacity-80">
                     {formatDate(item.data.date)} · {item.data.org}
                   </span>
@@ -63,7 +63,7 @@ const single = 'single' in section && section.single;
                 <div class="@container">
                   <p
                     class="font-display mt-3 leading-none font-extrabold whitespace-nowrap sm:mt-4"
-                    style={`font-size: ${statFontSize(item.data.stat.value, 'clamp(2.75rem,6vw,4.5rem)')}`}
+                    style={`font-size: ${statFontSize(item.data.stat.value, 'clamp(2.25rem,6vw,4.5rem)')}`}
                   >
                     {item.data.stat.value}
                   </p>
