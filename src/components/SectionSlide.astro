@@ -50,7 +50,7 @@ const single = 'single' in section && section.single;
             return (
               <article
                 id={item.id}
-                class:list={['reveal flex flex-col rounded-3xl p-5 sm:rounded-[2rem] sm:p-8', t.bg, t.text]}
+                class:list={['reveal flex flex-col rounded-3xl p-4 sm:rounded-[2rem] sm:p-8', t.bg, t.text]}
                 style={`--i:${i + 3}`}
               >
                 <p class="flex items-center gap-3 text-xs font-semibold tracking-wide uppercase sm:text-sm">
@@ -70,7 +70,7 @@ const single = 'single' in section && section.single;
                 </div>
                 <p class="mt-1 text-sm font-medium opacity-80">{item.data.stat.label}</p>
                 </>)}
-                <h3 class="font-display mt-3 text-xl leading-tight font-extrabold sm:mt-5 sm:text-3xl">{item.data.title}</h3>
+                <h3 class="font-display mt-2 text-xl leading-tight font-extrabold sm:mt-5 sm:text-3xl">{item.data.title}</h3>
                 <p class="mt-3 hidden leading-relaxed opacity-90 sm:block">{item.data.summary}</p>
                 {item.data.highlights.length > 0 && (
                   <ul class="mt-4 hidden space-y-1.5 text-sm sm:block">
@@ -88,7 +88,7 @@ const single = 'single' in section && section.single;
                     target="_blank"
                     rel="noopener"
                     class:list={[
-                      'mt-4 self-start rounded-full px-3 py-1.5 text-xs font-semibold sm:mt-6 sm:px-4 sm:py-2 sm:text-sm transition hover:scale-105',
+                      'mt-3 self-start rounded-full px-3 py-1.5 text-xs font-semibold sm:mt-6 sm:px-4 sm:py-2 sm:text-sm transition hover:scale-105',
                       t.accent,
                     ]}
                   >
@@ -101,7 +101,7 @@ const single = 'single' in section && section.single;
         </div>
       </>
     ) : (
-      <div class="grid items-end gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+      <div class="grid items-end gap-6 sm:gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div>
           <p class="reveal text-sm font-semibold tracking-[0.3em] uppercase opacity-80" style="--i:0">
             Chapter {chapter}
@@ -112,17 +112,17 @@ const single = 'single' in section && section.single;
           >
             {section.title}
           </h2>
-          <p class="reveal mt-6 max-w-lg text-xl leading-snug opacity-90 sm:text-2xl" style="--i:2">
+          <p class="reveal mt-4 max-w-lg text-xl leading-snug opacity-90 sm:mt-6 sm:text-2xl" style="--i:2">
             {section.subtitle}
           </p>
         </div>
 
-        <ol class="space-y-2">
+        <ol class="space-y-1 sm:space-y-2">
           {items.map((item, i) => (
             <li class="reveal" style={`--i:${i + 3}`}>
               <a
                 href={`#${item.id}`}
-                class="group flex items-center gap-4 rounded-2xl px-3 py-2.5 transition hover:bg-current/10"
+                class="group flex items-center gap-4 rounded-2xl px-3 py-2 transition hover:bg-current/10 sm:py-2.5"
               >
                 <span class="font-display w-6 text-right text-lg font-bold opacity-60">{i + 1}</span>
                 <ItemIcon

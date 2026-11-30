@@ -5,7 +5,7 @@ import { formatDate, formatDateRange } from '../lib/format';
  * A timeline where each stop is a group of small dated items (frontmatter `groups:`).
  * On wide screens every card sits above the line, in two staggered tiers, joined to its
  * dot by a stem, with the group's months under the dot. Staggering lets each card be twice
- * as wide as its share of the line. On phones it's a vertical list.
+ * as wide as its share of the line. On phones and tablets it's a row of cards to swipe through.
  */
 interface Props {
   groups: { name: string; items: { label: string; date: Date }[]; detail?: string }[];
@@ -26,29 +26,37 @@ const columns = `repeat(${sorted.length + 1}, minmax(0, 1fr))`;
 ---
 
 <ol
-  class="relative mt-6 grid gap-3 sm:mt-10 sm:gap-4"
+  class="carousel mt-6 grid gap-(--gap) [--gap:0.75rem] sm:mt-10 sm:[--gap:1rem]"
   style={`--columns: ${columns}`}
   aria-label={`Timeline, ${formatDateRange(allDates)}`}
 >
-  <span aria-hidden="true" class="absolute top-2 bottom-2 left-[0.6875rem] w-0.5 bg-current opacity-40 lg:hidden"></span>
   <span aria-hidden="true" class="line hidden h-0.5 self-center bg-current opacity-40 lg:block"></span>
   {
     sorted.map((g, i) => (
       <li
-        class="relative pl-10 lg:contents"
+        class="relative flex flex-col pt-10 lg:contents"
         data-tier={i % 2 === 0 ? 'high' : 'low'}
         style={`--i:${i + 4}; --col: ${i + 1} / span 2`}
       >
+        {/* Phones and tablets: the line the dots sit on, drawn per card for the swipeable row */}
+        <span
+          aria-hidden="true"
+          class:list={[
+            'reveal absolute top-[0.6875rem] left-0 h-0.5 bg-current opacity-40 lg:hidden',
+            i < sorted.length - 1 ? 'w-[calc(100%+var(--gap))]' : 'w-full',
+          ]}
+          style={`--i:${i + 4}`}
+        />
         <span aria-hidden="true" class="stem reveal hidden w-0.5 bg-current opacity-40" style={`--i:${i + 4}`} />
         <span
           aria-hidden="true"
-          class:list={['dot reveal absolute top-1 left-0 size-6 rounded-full ring-4 ring-current/30', accent]}
+          class:list={['dot reveal absolute top-0 left-0 size-6 rounded-full ring-4 ring-current/30', accent]}
           style={`--i:${i + 4}`}
         />
         <span class="months reveal hidden text-xs font-semibold tracking-wide uppercase opacity-80 sm:text-sm" style={`--i:${i + 4}`}>
           {g.months}
         </span>
-        <div class:list={['card reveal rounded-2xl p-4 sm:rounded-3xl sm:p-5', card]} style={`--i:${i + 4}`}>
+        <div class:list={['card reveal flex-1 rounded-2xl p-4 sm:rounded-3xl sm:p-5', card]} style={`--i:${i + 4}`}>
           <span class="text-xs font-semibold tracking-wide uppercase opacity-75 sm:text-sm lg:hidden">{g.months}</span>
           <h3 class="font-display mt-1 text-2xl leading-none font-extrabold tracking-tight lg:mt-0 lg:text-3xl">{g.name}</h3>
           <ul class="mt-3 space-y-1 text-sm sm:text-base">

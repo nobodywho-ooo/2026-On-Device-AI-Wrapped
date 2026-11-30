@@ -68,16 +68,23 @@ const marquee = news.map((n) => `${n.data.emoji} ${n.data.title}`).join('  ·  '
           class:list={['group h-6 flex-1 py-2.5', chapter && 'ml-1.5 sm:ml-3']}
         >
           <span class="block h-1 overflow-hidden rounded-full bg-white/35">
-            <span class="block h-full w-0 rounded-full bg-white transition-[width] duration-500 group-data-[state=done]:w-full group-data-[state=current]:w-full" />
+            <span class="block h-full origin-left scale-x-0 rounded-full bg-white transition-transform duration-500 group-data-[state=done]:scale-x-100 group-data-[state=current]:scale-x-100" />
           </span>
         </a>
       ))
     }
   </nav>
 
-  <main id="deck" class="relative h-dvh snap-y snap-proximity overflow-y-auto scroll-smooth lg:snap-mandatory">
+  <!--
+    Slides snap into place only with a mouse or trackpad. On touch screens scrolling stays free:
+    snapping there jumped between slides on its own (iOS) and fought with slides taller than the screen.
+  -->
+  <main
+    id="deck"
+    class="relative h-dvh overflow-y-auto pointer-fine:snap-y pointer-fine:snap-proximity pointer-fine:scroll-smooth lg:pointer-fine:snap-mandatory"
+  >
     <!-- 1. Intro -->
-    <Slide id="intro" class="bg-zinc-950 text-white" blob="bg-violet-600" label="Intro">
+    <Slide id="intro" class="bg-zinc-950 text-white" blob="from-violet-600" label="Intro">
       <p class="reveal font-display text-[clamp(2rem,6vw,4.5rem)] leading-none font-extrabold tracking-tight text-lime-300" style="--i:0">On-device AI</p>
       <h1 class="font-display mt-4 leading-[0.8] font-extrabold tracking-tighter">
         <span class="reveal block text-[clamp(5rem,22vw,15rem)]" style="--i:1">{site.year}</span>
@@ -88,12 +95,13 @@ const marquee = news.map((n) => `${n.data.emoji} ${n.data.title}`).join('  ·  '
       </p>
       <a href="#numbers" class="reveal mt-10 inline-flex items-center gap-3 font-semibold" style="--i:4">
         <span class="animate-bounce-slow grid size-12 place-items-center rounded-full bg-lime-300 text-2xl text-zinc-950">↓</span>
-        Scroll or use arrow keys
+        <!-- Arrow keys only mean something with a keyboard; phones and tablets just get "Scroll". -->
+        <span>Scroll<span class="hidden pointer-fine:inline"> or use arrow keys</span></span>
       </a>
     </Slide>
 
     <!-- 2. Year in numbers -->
-    <Slide id="numbers" class="bg-lime-300 text-zinc-950" blob="bg-emerald-500" label="Year in numbers">
+    <Slide id="numbers" class="bg-lime-300 text-zinc-950" blob="from-emerald-500" label="Year in numbers">
       <h2 class="reveal font-display max-w-3xl text-4xl leading-none font-extrabold tracking-tight sm:text-6xl" style="--i:0">
         This year, the AI on your own devices got a lot smarter.
       </h2>
@@ -152,25 +160,27 @@ const marquee = news.map((n) => `${n.data.emoji} ${n.data.title}`).join('  ·  '
     <!-- 4. Bonus tracks: short items from src/content/more/ -->
     {
       more.length > 0 && (
-        <Slide id="more" class="bg-fuchsia-500 text-zinc-950" blob="bg-orange-400" label={site.more.title}>
+        <Slide id="more" class="bg-fuchsia-500 text-zinc-950" blob="from-orange-400" label={site.more.title}>
           <p class="reveal text-sm font-semibold tracking-[0.3em] uppercase" style="--i:0">
             {site.more.kicker}
           </p>
           <h2 class="reveal font-display mt-2 text-4xl leading-none font-extrabold tracking-tight sm:mt-3 sm:text-7xl" style="--i:1">
             {site.more.title}
           </h2>
-          <ul class="mt-5 grid gap-3 sm:mt-10 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <ul class="mt-4 grid gap-3 sm:mt-10 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
             {more.map((m, i) => (
               <li class="reveal" style={`--i:${i + 2}`}>
                 <a
                   href={m.data.link.url}
                   target="_blank"
                   rel="noopener"
-                  class="group flex h-full gap-3 rounded-2xl bg-zinc-950 p-4 sm:gap-4 sm:rounded-3xl lg:flex-col text-white transition hover:-rotate-1 hover:scale-[1.02] sm:p-6"
+                  class="group flex h-full gap-3 rounded-2xl bg-zinc-950 px-4 py-3.5 sm:gap-4 sm:rounded-3xl lg:flex-col text-white transition hover:-rotate-1 hover:scale-[1.02] sm:p-6"
                 >
-                  <ItemIcon logo={m.data.logo} emoji={m.data.emoji} logoClass="size-8 shrink-0 sm:size-10" emojiClass="text-3xl leading-none sm:text-4xl" />
+                  <!-- Big icon from sm up; on phones a small one in the date line leaves the text the full width -->
+                  <ItemIcon logo={m.data.logo} emoji={m.data.emoji} logoClass="hidden size-10 shrink-0 sm:block" emojiClass="hidden text-4xl leading-none sm:block" />
                   <span class="min-w-0">
                     <span class="block text-xs font-semibold text-fuchsia-300 sm:text-sm">
+                      <ItemIcon logo={m.data.logo} emoji={m.data.emoji} logoClass="mr-1 inline-block size-4 align-[-0.2em] sm:hidden" emojiClass="mr-1 text-sm sm:hidden" />
                       {formatDate(m.data.date)} · {m.data.org}
                     </span>
                     <span class="font-display mt-1 block text-xl leading-tight font-extrabold sm:text-2xl">{m.data.title}</span>
@@ -183,7 +193,7 @@ const marquee = news.map((n) => `${n.data.emoji} ${n.data.title}`).join('  ·  '
               </li>
             ))}
           </ul>
-          <p class="reveal font-display mt-5 max-w-3xl text-lg leading-tight sm:mt-10 sm:text-2xl lg:text-3xl font-extrabold tracking-tight" style={`--i:${more.length + 2}`}>
+          <p class="reveal font-display mt-4 max-w-3xl text-base leading-tight sm:mt-10 sm:text-2xl lg:text-3xl font-extrabold tracking-tight" style={`--i:${more.length + 2}`}>
             <span aria-hidden="true">🔮 </span>{site.more.outlook}
           </p>
         </Slide>
@@ -191,7 +201,7 @@ const marquee = news.map((n) => `${n.data.emoji} ${n.data.title}`).join('  ·  '
     }
 
     <!-- 5. Closing credits, in NobodyWho's brand colours -->
-    <Slide id="credits" class="nw-ground font-nw text-nw-ink" blob="bg-nw-glow" label={`${credits.kicker} ${credits.name}`}>
+    <Slide id="credits" class="nw-ground font-nw text-nw-ink" blob="from-nw-glow" label={`${credits.kicker} ${credits.name}`}>
       <div class="grid gap-6 sm:gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center lg:gap-12">
         <div>
           <p class="reveal font-nw-mono text-sm font-medium tracking-[0.2em] text-nw-accent uppercase" style="--i:0">
@@ -233,7 +243,7 @@ const marquee = news.map((n) => `${n.data.emoji} ${n.data.title}`).join('  ·  '
                 href={p.url}
                 target="_blank"
                 rel="noopener"
-                class="group flex aspect-square h-full flex-col items-center justify-center gap-1.5 rounded-2xl sm:gap-2 sm:rounded-3xl border border-nw-ink/20 bg-nw-deep/70 p-3 backdrop-blur transition hover:-translate-y-1 hover:border-nw-accent/60 hover:text-nw-accent"
+                class="group flex aspect-square h-full flex-col items-center justify-center gap-1.5 rounded-2xl sm:gap-2 sm:rounded-3xl border border-nw-ink/20 bg-nw-deep/70 p-3 transition hover:-translate-y-1 hover:border-nw-accent/60 hover:text-nw-accent"
               >
                 <svg viewBox="0 0 24 24" class="size-7 shrink-0 transition group-hover:scale-110 sm:size-11" fill="currentColor" aria-hidden="true">
                   <path d={p.icon} />
@@ -262,6 +272,24 @@ const marquee = news.map((n) => `${n.data.emoji} ${n.data.title}`).join('  ·  '
     const slides = [...document.querySelectorAll<HTMLElement>('[data-slide]')];
     const bars = [...document.querySelectorAll<HTMLElement>('[data-progress]')];
     let current = 0;
+    // Mouse or trackpad (not a touch screen): slides snap, and the URL follows the slide in view.
+    const finePointer = matchMedia('(pointer: fine)').matches;
+
+    // Opening the bare URL always starts on the first slide, even if the browser restored a scroll position.
+    if (!location.hash) deck.scrollTop = 0;
+
+    // Only animate the background blobs of slides on or near the screen; dozens of
+    // big moving layers at once make phones (Safari especially) slow to paint.
+    const onscreen = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          const slide = entry.target as HTMLElement;
+          if (entry.isIntersecting) slide.dataset.onscreen = '';
+          else delete slide.dataset.onscreen;
+        }),
+      { root: deck, rootMargin: '50% 0px' },
+    );
+    slides.forEach((slide) => onscreen.observe(slide));
 
     const setCurrent = (index: number) => {
       current = index;
@@ -287,7 +315,8 @@ const marquee = news.map((n) => `${n.data.emoji} ${n.data.title}`).join('  ·  '
       if (middle !== current) {
         setCurrent(middle);
         // Keep the URL on the slide in view, like the arrow keys do, so it can be shared or reloaded.
-        history.replaceState(null, '', `#${slides[middle].id}`);
+        // Not on touch screens: mobile browsers reopen the tab at that slide instead of the start.
+        if (finePointer) history.replaceState(null, '', `#${slides[middle].id}`);
       }
     };
     deck.addEventListener('scroll', update, { passive: true });

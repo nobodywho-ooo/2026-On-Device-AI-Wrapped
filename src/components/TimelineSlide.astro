@@ -8,7 +8,7 @@ import { formatDate, formatDateRange, categoryLabels, siteName } from '../lib/fo
 
 /**
  * A news item told as a row of releases (frontmatter `timeline:`) instead of one big number.
- * Horizontal on wide screens, a vertical line on phones.
+ * Horizontal on wide screens, a row of cards to swipe through on phones and tablets.
  * With frontmatter `groups:` instead, it shows a grouped timeline, see `GroupTimeline.astro`.
  */
 interface Props {
@@ -64,21 +64,23 @@ const number = String(index + 1).padStart(2, '0');
 
   {data.groups ? <GroupTimeline groups={data.groups} accent={theme.accent} card={cardClass(theme)} /> : (
   <ol
-    class="relative mt-6 grid gap-3 sm:mt-14 sm:gap-4 lg:gap-6"
-    style={`grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); --lg-cols: ${entries.length}`}
+    class="carousel mt-5 grid grid-flow-col auto-cols-[minmax(0,1fr)] gap-(--gap) [--gap:0.75rem] sm:mt-14 sm:[--gap:1rem] lg:[--gap:1.5rem]"
     aria-label={`Timeline, ${formatDateRange(entries.map((e) => e.date))}`}
   >
-    {/* The line the dots sit on */}
-    <span
-      aria-hidden="true"
-      class="absolute top-2 bottom-2 left-[0.6875rem] w-0.5 bg-current opacity-30 lg:top-[0.6875rem] lg:right-0 lg:bottom-auto lg:left-0 lg:h-0.5 lg:w-auto"
-    ></span>
     {
       entries.map((e, i) => (
-        <li class="reveal relative pl-10 lg:pt-10 lg:pl-0" style={`--i:${i + 4}`}>
+        <li class="reveal relative pt-10" style={`--i:${i + 4}`}>
+          {/* The line the dots sit on, drawn per card so it also works in the swipeable row on phones */}
           <span
             aria-hidden="true"
-            class:list={['absolute top-1 left-0 size-6 rounded-full ring-4 ring-current/30 lg:top-0', theme.accent]}
+            class:list={[
+              'absolute top-[0.6875rem] left-0 h-0.5 bg-current opacity-30',
+              i < entries.length - 1 ? 'w-[calc(100%+var(--gap))]' : 'w-full',
+            ]}
+          />
+          <span
+            aria-hidden="true"
+            class:list={['absolute top-0 left-0 size-6 rounded-full ring-4 ring-current/30', theme.accent]}
           />
           <a
             href={e.url}
@@ -106,11 +108,3 @@ const number = String(index + 1).padStart(2, '0');
   </ol>
   )}
 </Slide>
-
-<style>
-  @media (min-width: 64rem) {
-    ol {
-      --cols: var(--lg-cols);
-    }
-  }
-</style>

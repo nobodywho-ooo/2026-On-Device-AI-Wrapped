@@ -22,7 +22,7 @@ const number = String(index + 1).padStart(2, '0');
 ---
 
 <Slide id={item.id} class:list={[theme.bg, theme.text]} blob={theme.blob} label={data.title}>
-  <div class="grid items-center gap-5 sm:gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+  <div class="grid items-center gap-4 sm:gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
     <!-- Left: the big number -->
     <div class="@container min-w-0">
       <p class="reveal flex flex-wrap items-center gap-2 text-sm font-semibold tracking-wide uppercase" style="--i:0">
@@ -56,7 +56,7 @@ const number = String(index + 1).padStart(2, '0');
             type="button"
             data-try-on-phone
             class:list={[
-              'reveal mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition hover:scale-105 sm:mt-6 sm:px-5 sm:py-3 sm:text-base',
+              'reveal mt-3 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition hover:scale-105 sm:mt-6 sm:px-5 sm:py-3 sm:text-base',
               theme.accent,
             ]}
             style="--i:4"
@@ -80,7 +80,7 @@ const number = String(index + 1).padStart(2, '0');
 
       {
         data.highlights.length > 0 && (
-          <ul class="reveal mt-4 space-y-1.5 text-sm sm:mt-6 sm:space-y-2 sm:text-base" style="--i:6">
+          <ul class="reveal mt-3 space-y-1.5 text-sm sm:mt-6 sm:space-y-2 sm:text-base" style="--i:6">
             {data.highlights.map((h) => (
               <li class="flex gap-3 leading-snug">
                 <span class:list={['mt-1.5 size-2 shrink-0 rounded-full', theme.accent]} />
@@ -101,7 +101,7 @@ const number = String(index + 1).padStart(2, '0');
 
       {
         data.links.length > 0 && (
-          <div class="reveal mt-5 flex flex-wrap gap-2 sm:mt-8" style="--i:7">
+          <div class="reveal mt-4 flex flex-wrap gap-2 sm:mt-8" style="--i:7">
             {data.links.map((link, i) => (
               <a
                 href={link.url}
