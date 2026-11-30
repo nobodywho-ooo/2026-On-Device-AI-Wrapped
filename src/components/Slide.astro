@@ -16,7 +16,10 @@ const { id, class: className = '', blob = 'from-violet-600', label } = Astro.pro
   data-slide
   aria-label={label}
   class:list={[
-    'relative isolate flex min-h-dvh w-full snap-start items-center overflow-hidden',
+    // svh, not dvh: the height with the browser bars showing, which doesn't change as they hide.
+    // With dvh every slide resized when Chrome on Android hid its address bar mid-scroll,
+    // so the slides above the one in view grew and the page seemed to jump on its own.
+    'relative isolate flex min-h-svh w-full snap-start items-center overflow-hidden',
     'px-4 pt-12 pb-6 sm:px-10 sm:pt-16 sm:pb-12 lg:px-20',
     className,
   ]}
